@@ -8,7 +8,7 @@ import {
 import { NON_SUB_PRODUCTS } from "@/lib/non-sub-data";
 import { useSubProducts, useNonSubProducts } from "@/hooks/use-db-data";
 import SalesPopup from "@/components/SalesPopup";
-import LiveChat from "@/components/LiveChat";
+import LiveChat from "@/components/LiveChatSPA";
 import PackagesExplained from "@/components/PackagesExplained";
 import CombosSection from "@/components/CombosSection";
 import GlassIntro from "@/components/GlassIntro";

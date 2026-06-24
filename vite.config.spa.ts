@@ -15,6 +15,9 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    commonjsOptions: {
+      transformMixedEsModules: true,
+    },
     rollupOptions: {
       input: {
         main: './index.html',
@@ -23,6 +26,22 @@ export default defineConfig({
         entryFileNames: 'assets/main.js',
         chunkFileNames: 'assets/[name].js',
         assetFileNames: 'assets/[name].[ext]',
+        // Remove any server-side code
+        manualChunks: undefined,
+      },
+    },
+  },
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production'),
+  },
+  optimizeDeps: {
+    exclude: [
+      '@tanstack/react-start',
+      '@tanstack/start-storage-context',
+    ],
+    esbuildOptions: {
+      define: {
+        global: 'globalThis',
       },
     },
   },
