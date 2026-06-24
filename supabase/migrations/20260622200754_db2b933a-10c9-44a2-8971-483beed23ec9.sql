@@ -1,0 +1,2 @@
+ALTER TABLE public.subscription_products ADD COLUMN IF NOT EXISTS in_stock boolean NOT NULL DEFAULT true;
+ALTER TABLE public.non_sub_products ADD COLUMN IF NOT EXISTS in_stock boolean NOT NULL DEFAULT true;

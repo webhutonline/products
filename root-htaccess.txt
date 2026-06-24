@@ -1,0 +1,17 @@
+DirectoryIndex index.html
+<IfModule mod_negotiation.c>
+Options -MultiViews
+</IfModule>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Allow /Products/ folder to handle its own routing
+RewriteCond %{REQUEST_URI} ^/Products/ [NC]
+RewriteRule ^ - [L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]
+</IfModule>
